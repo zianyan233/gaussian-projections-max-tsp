@@ -1,7 +1,10 @@
-.codex-tasks/
 lean/.lake/
 *.olean
+*.olean.private
+*.olean.server
 *.ilean
+*.ir
+*.ir.sig
 *.aux
 *.log
 *.out
@@ -9,7 +12,7 @@ lean/.lake/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
-!lean/build.log
+!lean/Probe.log
 !verification/verify.log
 __pycache__/
 *.pyc

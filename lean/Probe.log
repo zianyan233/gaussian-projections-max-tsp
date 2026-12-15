@@ -1,0 +1,7 @@
+'TourBound.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TourBound.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TourBound.split_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TourBound.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TourBound.join_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TourBound.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TourBound.projection_core' depends on axioms: [propext, Classical.choice, Quot.sound]

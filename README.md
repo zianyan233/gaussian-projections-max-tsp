@@ -1,6 +1,6 @@
 # Gaussian projections of maximum Euclidean tours
 
-[Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof](lean/TourBound.lean) · [Exact checks](verification/verify.py) · [Referee audit](REVIEW.md)
+[Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof](lean/TourBound.lean) · [Exact checks](verification/verify.py) · [Internal AI review](REVIEW.md)
 
 **Yuanhongde Wang** · [zianyan233](https://github.com/zianyan233) · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · Independent preprint
 
@@ -26,7 +26,8 @@ for Euclidean Maximization and Diversity Measures*](https://proceedings.mlr.pres
 ICML 2025, PMLR 267, pp. 18363–18385. The conjecture appears at the
 start of [Appendix E](https://raw.githubusercontent.com/mlresearch/v267/main/assets/gao25e/gao25e.pdf#page=21).
 Theorem E.1 gives factor $2+\varepsilon$. [TARGET.md](TARGET.md)
-records the exact wording and literature search.
+records the exact wording and literature search. [SOURCE.md](SOURCE.md)
+links the two primary versions and states the scope.
 
 ## Why one tour is enough
 
@@ -57,16 +58,19 @@ constant is sharp as the dimension increases independently of $n$.
 | Artifact | Scope |
 | --- | --- |
 | [Paper](paper/main.pdf) | Complete proof for all fixed finite inputs, including repetitions. The conclusion compares the optima in the two spaces. |
-| [Referee audit](REVIEW.md) | Internal adversarial review. A randomized orientation argument rederives the geometric estimate, and a separate tail integral checks the probability bound. |
-| [Lean](lean/TourBound.lean) · [build log](lean/build.log) | The endpoint selection, median movement, induction and final comparison. All seven reports list only the three standard axioms. |
+| [Internal AI review](REVIEW.md) | Internal adversarial review. A randomized orientation argument rederives the geometric estimate, and a separate tail integral checks the probability bound. |
+| [Lean](lean/TourBound.lean) · [axiom transcript](lean/Probe.log) | The endpoint selection, median movement, induction and final comparison. All seven reports list only the three standard axioms. |
 | [Python](verification/verify.py) · [log](verification/verify.log) | Exact arithmetic, 7,984 possible path joins through seven paths, line and plane cases, simplex tours through 16,384 labels and exhaustive small projected tour comparisons. |
 
-The Lean proof of [the path bound](lean/TourBound.lean#L289) works
+The Lean proof of [the path bound](lean/TourBound.lean#L73) works
 with endpoint lists. Its inputs `Medians` and `Joins` express the
 geometric-median data and the consequence of matching one end per
-participating path. [The final comparison](lean/TourBound.lean#L363)
-takes the projection events as hypotheses. The paper justifies these
-inputs, proves the probability estimates and establishes sharpness.
+participating path. [The final comparison](lean/TourBound.lean#L78)
+also assumes nonnegativity, the initial endpoint and optimal-value identities,
+and the projection bounds for the fixed tour and the two size regimes.
+It proves a symmetric factor comparison, not the concentration events.
+The paper justifies these inputs, proves the probability estimates and
+establishes sharpness.
 The exact tests use no random sampling.
 
 ## Reproduce
@@ -76,21 +80,27 @@ pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474` for Lean 4.33.1.
 Run from the repository root.
 
 ~~~sh
-python3 verification/verify.py | diff -u verification/verify.log -
-(cd lean && ./locked.sh lake exe cache get Mathlib.Analysis.InnerProductSpace.Basic Mathlib.Analysis.Real.Sqrt Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.GCongr Mathlib.Tactic.Ring Mathlib.Tactic.Abel)
+set -o pipefail
+python3 -B verification/verify.py | diff -u verification/verify.log -
+(cd lean && lake exe cache get Mathlib.Analysis.InnerProductSpace.Basic Mathlib.Analysis.Real.Sqrt Mathlib.Analysis.Normed.Group.Basic Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Tactic.Ring Mathlib.Tactic.Abel Mathlib.Tactic.NormNum)
 bash lean/audit.sh
 (cd paper && for pass in 1 2 3; do pdflatex -halt-on-error main.tex || exit 1; done)
 ~~~
 
-The cache step speeds up a fresh build. The [build wrapper](lean/locked.sh)
-serializes Lake jobs with the shared sprint lock. The [audit](lean/audit.sh)
-checks the axiom reports and saves a successful build log. To replay
-the project declarations in the kernel against their imports after
-building, run the following command.
+The cache step speeds up a fresh build. The [audit](lean/audit.sh)
+elaborates the two modules in order under Lean 4.33.1, with warnings
+treated as errors, and checks all seven independent axiom reports.
+The [paired-law core](lean/TourKernel.lean) imports normed-group
+definitions instead of the inner-product-space library. The
+[adapter](lean/TourBound.lean) supplies those laws from the Euclidean
+inner product, preserving the original hypotheses. The Gaussian
+probability argument and realization of the abstract inputs are in
+the paper, not part of the Lean proof.
 
-~~~sh
-(cd lean && ./locked.sh lake env leanchecker -v TourBound)
-~~~
+The archived [axiom transcript](lean/Probe.log) is from a fresh replay
+with the pinned dependencies, which took 36.65 seconds across the
+two source modules and probe, with a peak resident size of 1,375,984
+KiB. Run `sha256sum -c SHA256SUMS` to check the distributed files.
 
 AI assisted with the mathematical development, review, writing and
 verification. This independent preprint has not been externally peer

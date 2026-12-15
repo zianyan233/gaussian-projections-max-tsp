@@ -1,4 +1,4 @@
-STATUS: SOLVED
+# Status and scope
 
 **Yes.** The maximum Euclidean tour value is preserved within
 $\sqrt{2}+\varepsilon$ by a Gaussian projection of dimension
@@ -7,22 +7,21 @@ $1-\delta$, for every fixed finite input.
 
 This answers the explicit conjecture in [Gao et al., ICML 2025,
 Appendix E](https://raw.githubusercontent.com/mlresearch/v267/main/assets/gao25e/gao25e.pdf#page=21).
-See [TARGET.md](TARGET.md) for the quotation and the priority check
-through 15 December 2026. Suggested repository slug is
-**gaussian-projections-max-tsp**.
+See [SOURCE.md](SOURCE.md) and [TARGET.md](TARGET.md) for the source and the priority check
+through 15 December 2026.
 
 ## Evidence
 
 - [Paper](paper/main.pdf) and [source](paper/main.tex) give the complete proof.
   Theorem 2 builds a long tour by matching endpoints of distinct paths.
   Proposition 6 gives a direct sharpness argument.
-- [Internal referee audit](REVIEW.md) records a second proof of the
+- [Internal AI review](REVIEW.md) records a second proof of the
   geometric estimate and a separate concentration bound. No unresolved
   issue was found. This work has no external peer review.
 - [Lean 4 and Mathlib](lean/TourBound.lean) check the deterministic core
   with explicit inputs for median data, matching and path joining, and
-  the projection events. The [locked build](lean/build.log) succeeded.
-  All seven axiom reports use only `propext`, `Classical.choice` and
+  the projection events. Both modules passed a cold Lean 4.33.1 replay.
+  All seven [axiom reports](lean/Probe.log) use only `propext`, `Classical.choice` and
   `Quot.sound`.
 - [Exact Python verifier](verification/verify.py) and [log](verification/verify.log)
   cover finite combinatorial, geometric and projection checks. See

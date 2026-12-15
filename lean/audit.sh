@@ -1,28 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
-log=$(mktemp)
-trap 'rm -f "$log"' EXIT
-./locked.sh lake build 2>&1 | tee "$log"
+cd -- "$(dirname -- "$0")"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+log="$work/axioms.log"
+lake env bash -s -- "$work" <<'LEAN_BUILD' | tee "$log"
+set -euo pipefail
+export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+lean -j1 -DwarningAsError=true -o "$1/TourKernel.olean" TourKernel.lean
+lean -j1 -DwarningAsError=true -o "$1/TourBound.olean" TourBound.lean
+lean -j1 -DwarningAsError=true Probe.lean
+LEAN_BUILD
 python3 - "$log" <<'PY'
-from pathlib import Path
 import re
 import sys
-
-source = Path("TourBound.lean").read_text()
-if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", source):
-    raise SystemExit("unexpected proof placeholder or trust extension")
-log = Path(sys.argv[1]).read_text()
-expected = {"orient", "stability", "split_loss", "prepare", "join_step",
-            "path_bound", "projection_core"}
-reports = re.findall(r"'TourBound\.(\w+)' depends on axioms: \[([^\]]*)\]", log)
-if {name for name, _ in reports} != expected:
-    raise SystemExit("missing or unexpected #print axioms report")
-for name, body in reports:
-    if set(map(str.strip, body.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
-        raise SystemExit(f"unexpected dependencies of {name}")
-if re.search(r"/(home|Users)/|\berror:", log):
-    raise SystemExit("check the log before saving")
-print(f"PASS: {len(expected)} axiom reports")
+from pathlib import Path
+expected = {"TourBound." + n for n in (
+    "orient", "stability", "split_loss", "prepare", "join_step",
+    "path_bound", "projection_core")}
+names = re.findall(r"^#print axioms (\S+)$", Path("Probe.lean").read_text(), re.M)
+assert len(names) == len(expected) and set(names) == expected
+for fn in ("TourKernel.lean", "TourBound.lean", "Probe.lean"):
+    src = Path(fn).read_text()
+    if re.search(r"\b(sorry|admit|native_decide|implemented_by|unsafe|run_tac)\b|^\s*axiom\b", src, re.M):
+        raise SystemExit(f"unexpected proof placeholder or trust extension in {fn}")
+raw = Path(sys.argv[1]).read_text()
+reports = [(k, {v.strip() for v in a.split(",") if v.strip()})
+           for k, a in re.findall(r"^'(.*?)' depends on axioms: \[([^\]]*)\]$", raw, re.M)]
+reports.extend((k, set()) for k in re.findall(r"^'(.*?)' does not depend on any axioms$", raw, re.M))
+assert len(reports) == len(expected) and {k for k, _ in reports} == expected
+assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for _, a in reports)
+print(f"PASS: {len(reports)} declarations; standard axioms only")
 PY
-cp "$log" build.log

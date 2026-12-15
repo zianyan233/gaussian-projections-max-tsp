@@ -1,4 +1,4 @@
-# Locked target · 15 December 2026
+# The Gaussian maximum-tour conjecture
 
 Jie Gao, Rajesh Jayaram, Benedikt Kolbe, Shay Sapir, Chris Schwiegelshohn,
 Sandeep Silwal and Erik Waingarten, [*Randomized Dimensionality Reduction
@@ -29,10 +29,6 @@ question is outside this target.
 
 ## Priority check
 
-Checked the sprint repository list, the two extra exclusions
-`exact-planar-dag-covers` and `tournament-inversions-arc-connectivity`,
-and the other active lane targets. None targets this problem.
-
 Searched through 15 December 2026, the date of this work. Searches covered
 the title and [arXiv:2506.00165](https://arxiv.org/abs/2506.00165),
 “maximum TSP” or “max-TSP” with Gaussian JL, projection, dimension reduction,
@@ -42,6 +38,6 @@ OpenReview, proceedings, GitHub and Zenodo. [The ICML record at
 OpenReview](https://openreview.net/pdf?id=Rcivp36KzO#page=21) also gives
 the weaker bound. The [planar Hamiltonian cycle result](https://arxiv.org/abs/2108.09795)
 and the [planar maximum matching result](https://arxiv.org/abs/2303.10706) do not supply
-the all-dimensional tour assertion. I found no prior resolution of the
-quoted conjecture. This is a dated literature check, subject to indexing
+the all-dimensional tour assertion. No prior resolution of the quoted
+conjecture was identified. This is a dated literature check, subject to indexing
 and publication delays.

@@ -8,3 +8,6 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "TourBound"
+
+[[lean_lib]]
+name = "TourKernel"

@@ -1,9 +1,8 @@
-# Adversarial referee audit
+# Internal AI-assisted mathematical review
 
 **Finding.** The two-sided value guarantee in Theorem 1 follows for every
-fixed finite Euclidean input. I found no unresolved mathematical gap. This
-is an internal AI referee audit. Independence here comes from the separate
-derivations below and machine checks. There has been no external peer review.
+fixed finite Euclidean input. These internal AI checks found no unresolved mathematical gap.
+They used the separate derivations below and machine checks. There has been no external peer review.
 
 ## What would invalidate the answer?
 
@@ -189,9 +188,9 @@ zero for an empty list. Joining matched pairs as above gives `Joins`
 for all such lists, including the cases of zero active paths or
 repeated labels. Singleton initialization then gives the two identities
 in `projection_core`. The formal hypotheses on projected costs are
-provided by the probability argument. The compiled project declarations also passed a separate
-`leanchecker -v TourBound` replay against their imports. This reuses
-the Lean kernel.
+provided by the probability argument. The two-module formal source was cold checked with Lean 4.33.1; the
+separate [probe transcript](lean/Probe.log) reports all seven
+dependencies. No additional kernel replayer was used for this receipt.
 
 The exact tests supplement the argument and make no empirical
 inference about Gaussian probabilities. In particular, the path test

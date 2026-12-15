@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{18,66,88}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Gaussian projections of maximum Euclidean tours},pdfauthor={Yuanhongde Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sqrt{2}}
+\newcommand{\med}{S}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Gaussian projections of maximum\\[3pt] Euclidean tours\par}
+\medskip
+{\large Yuanhongde Wang}\\[4pt]
+{\small Independent preprint \quad 15 December 2026}
+\end{center}
+
+\begin{abstract}
+A Gaussian projection to $O(\eps^{-2}\log(2/\delta))$ dimensions
+preserves the maximum Euclidean traveling salesman value within a
+factor $\sg+\eps$ with probability at least $1-\delta$, uniformly
+in the input size and ambient dimension. This proves the conjecture
+of Gao et al.\ in Appendix E of their ICML 2025 paper. The geometric
+step builds one tour of length at least $\sg(1-8/\sqrt n)$ times the
+geometric-median cost. Each round matches one endpoint from each of
+an even number of paths. Balancing the endpoint directions controls
+the cost of moving the median in the next round. A separate argument
+on the standard basis explains the sharp leading constant.
+\end{abstract}
+
+\section{The value of the longest tour}
+For a list $P=(p_1,\ldots,p_n)$ in $\R^d$ let
+\[
+ T(P)=\max_{\pi\in\mathfrak S_n}\sum_{i=1}^n
+       \norm{p_{\pi(i)}-p_{\pi(i+1)}},\qquad
+ \med(P)=\min_{c\in\R^d}\sum_i\norm{p_i-c},
+\]
+where indices wrap around and the norm is Euclidean. Occurrences
+carry distinct labels, even when positions coincide. For two labels
+the tour counts both traversals. Empty and singleton lists have tour
+value zero. The triangle inequality gives $T(P)\le 2\med(P)$.
+
+\begin{theorem}\label{main}
+Let $0<\eps,\delta<1$, and let $G$ be a $t\times d$ matrix with
+independent $N(0,1/t)$ entries. For every fixed $P$, if
+\[
+                 t\ \ge\ 1024\,\eps^{-2}\log(6/\delta),
+\]
+then with probability at least $1-\delta$,
+\[
+ (1-\eps/4)T(P)\ \le\ T(GP)\ \le\ (\sg+\eps)T(P).
+\]
+\end{theorem}
+
+In particular the lower factor exceeds $1/(\sg+\eps)$. The question
+in Gao et al.~\cite[Appendix E]{G} concerns these optimal values.
+Their Theorem E.1 gives factor $2+\eps$ at confidence $2/3$.
+Theorem~\ref{main} has no doubling-dimension hypothesis. It makes
+no assertion about the original length of an arbitrary tour selected
+after seeing the projection.
+
+The main obstacle is that the optimal projected tour depends on $G$.
+We bound all projected tours by a single star whose center is chosen
+in the original space. To make that comparison sharp, we need a long
+tour in the original space. A perfect matching spends one of the two
+available incidences at each label. The difficulty is to use the
+remaining incidences while guaranteeing one cycle. We resolve this
+by merging paths in rounds and recomputing the median on their free
+endpoints.
+
+\newpage
+\section{From matchings to one cycle}
+
+The conjectured projection bound would follow from the existence of
+a Hamiltonian cycle whose edge-diameter balls have a common point.
+Pirahmad, Polyanskii and Vasilevskii~\cite{PPV} proved such a cycle
+exists in the plane. We use their all-dimensional matching theorem
+and allow an error that decreases with $n$.
+
+\begin{theorem}\label{geometry}
+Every list $P$ of $n\ge 1$ points satisfies
+\[
+                    T(P)\ \ge\ \sg(1-8/\sqrt n)\,\med(P).
+\]
+\end{theorem}
+
+The following known estimate is the only matching input.
+\begin{lemma}[{\cite[Lemma 4.2]{G}}]\label{pairs}
+An even list $A$ has a perfect matching of length at least $\med(A)/\sg$.
+\end{lemma}
+\begin{proof}
+For distinct points, take a matching and a point $z$ common to its
+diametral balls by \cite[Theorem 3]{PPV}. Each edge $xy$ satisfies
+$\ip{x-z}{y-z}\le0$, whence
+\[
+       \norm{x-z}+\norm{y-z}\le\sg\norm{x-y}.
+\]
+Sum and minimize on the left. For a list with repetitions, perturb
+to distinct positions and take a limit. Both the best matching
+length and $\med$ change by at most the sum of the displacements,
+by testing each fixed matching or center in both directions.
+The empty case has value zero.
+\end{proof}
+
+\subsection{A certificate at the median}
+A median exists by continuity and coercivity for a nonempty list.
+At a median $c$ of a list $X$, assign each occurrence $x$ a vector
+$u_x$ with
+\begin{equation}\label{dual}
+  \norm{u_x}\le 1,\qquad \ip{u_x}{x-c}=\norm{x-c},\qquad
+                         \sum_{x\in X}u_x=0.
+\end{equation}
+Indeed take the unit directions $(x-c)/\norm{x-c}$ off $c$. If
+their sum is $v$ and $k$ points sit at $c$, the right directional
+derivative of the cost in direction $v$ is $k\norm v-\norm v^2$.
+Thus $\norm v\le k$. Assign $-v/k$ to each of the $k$ points
+when $k>0$.
+
+For any sublist $F$ of $X$, put $U_F=\sum_{x\in F}u_x$ and
+$R_F=\sum_{x\in F}\norm{x-c}$. For $h=|F|>0$ we have
+\begin{equation}\label{move}
+             R_F-\med(F)\ \le\ (2\norm{U_F}/h)\,R_F .
+\end{equation}
+To see this, let $z$ minimize the cost on $F$. Subtracting the
+inequalities $\norm{x-z}\ge\ip{u_x}{x-z}$ from the corresponding
+equalities in~\eqref{dual} bounds the saving by
+$\ip{U_F}{z-c}$. Also $h\norm{z-c}\le R_F+\med(F)\le 2R_F$.
+This estimate allows one point to carry nearly all of the cost.
+
+\newpage
+\subsection{One round}
+Consider $m$ disjoint paths covering the labels. Every path supplies
+two endpoint slots. A singleton supplies its own position twice.
+Write $X$ for this list of $2m$ slots and $M=\med(X)$. We use
+$R$ and $U$ at a median of $X$ as above. Let $q=\lceil m/2\rceil$.
+
+\begin{lemma}\label{round}
+For $m>64$ one can select an even list $A$ of slots, at most one
+per path, so that matching them leaves $q$ paths with remaining
+endpoint list $B=X\setminus A$, and
+\begin{align}
+        \med(B)&\le (q/m) M, \label{reserve}\\
+        \med(A)+\med(B)&\ge \left(1-\frac{16}{7\sqrt m}\right) M .
+                                                        \label{split}
+\end{align}
+Every perfect matching on $A$ gives these path and endpoint counts.
+\end{lemma}
+\begin{proof}
+For odd $m$ set aside a path with minimum sum of its two radii.
+Let $W$ be its two slots, or the empty list for even $m$. Then
+$R_W\le (2q-m)M/m$ and $\norm{U_W}\le 2$. The $r=2(m-q)$
+other paths each supply one slot to $A$ and the other to $C$.
+
+For each such pair $x,y$ choose a sign for $u_x-u_y$. Given a
+partial sum $d$, at least one choice of sign for $v=u_x-u_y$
+gives $\norm{d\pm v}^2\le\norm d^2+\norm v^2$ by the
+parallelogram identity. Assign the positive slot to $A$.
+Consequently $\norm{U_A-U_C}^2\le4r$. Interchanging all choices
+if needed gives $R_C\le R_A$ with the same bound. Take $B=C\cup W$.
+Then
+\[
+   \med(B)\le R_B\le (M+R_W)/2\le(q/m)M.
+\]
+Moreover $U_A+U_C=-U_W$, so $\norm{U_B}=\norm{U_A}\le\sqrt m+1$.
+Both groups have at least $m-1$ slots. Applying~\eqref{move} twice
+and using $R_A+R_B=M$ proves~\eqref{split}, since
+\[
+              \frac{2(\sqrt m+1)}{m-1}
+                 =\frac{2}{\sqrt m-1}\le\frac{16}{7\sqrt m}.
+\]
+Finally a matching edge always joins different paths, and every
+participating path is used exactly once. This gives $m-r/2=q$
+paths. In a joined pair the two unused slots become the endpoints
+of the new path. An idle path retains both slots.
+\end{proof}
+
+Allowing an unrestricted second matching on the same vertices could
+close many separate cycles. The restriction to one slot per path
+rules this out even if a matching has many ties.
+
+\paragraph{Example.}
+Suppose there are five paths and the last one is idle. Write
+$a_i$ for a selected slot and $b_i$ for the other slot on path $i$.
+For matching edges $a_1a_3$ and $a_2a_4$ the new paths are
+\[
+ b_1 \cdots a_1 {\color{ink}\boldsymbol{-}} a_3 \cdots b_3,
+ \qquad b_2 \cdots a_2 {\color{ink}\boldsymbol{-}} a_4 \cdots b_4,
+ \qquad w_1 \cdots w_2.
+\]
+These leave six free slots. A singleton path has $a_i$ and $b_i$
+at the same vertex, which still has one free incidence after the join.
+
+\newpage
+\subsection{Proof of Theorem~\ref{geometry}}
+We prove by induction on $m\ge1$ that the paths can be linked in
+a cyclic order, reversing paths as needed, with total \emph{additional}
+length $L$ satisfying
+\begin{equation}\label{ind}
+             \sg L\ \ge\ (1-8/\sqrt m)\med(X).
+\end{equation}
+Only edges between successive paths, including the closing edge,
+are counted here. For $m\le64$ any completion works by nonnegativity.
+For $m>64$ use Lemma~\ref{round}, the matching from
+Lemma~\ref{pairs}, and then the induction hypothesis on the $q<m$
+new paths. Expanding the new paths preserves every matching edge.
+Consequently
+\begin{align*}
+ \sg L
+   &\ge \med(A)+\med(B)-8\med(B)/\sqrt q\\
+   &\ge M-\frac{M}{\sqrt m}
+        \left(\frac{16}{7}+8\sqrt{q/m}\right)
+     \ \ge\ M-8M/\sqrt m .
+\end{align*}
+Indeed $q/m\le (m+1)/(2m)\le65/128\le25/49$.
+This proves~\eqref{ind}. Starting with $n$ singleton paths gives
+$\med(X)=2\med(P)$ and all tour edges are additional.
+\hfill$\square$
+
+\section{Projection without a size penalty}
+\begin{lemma}\label{mass}
+For any fixed finite family of vectors $v_i$ and $a>0$, put
+$D=\sum_i\norm{v_i}$ and $D_G=\sum_i\norm{Gv_i}$. Then
+\[
+             \Pr\{|D_G-D|>aD\}\le3\exp(-ta^2/4).
+\]
+\end{lemma}
+\begin{proof}
+Ignore zero terms. If none remain the claim is immediate. Each
+$Z_i=\norm{Gv_i}/\norm{v_i}$ has $tZ_i^2$ distributed as
+$\chi_t^2$. For $b>1$ the probability that $Z_i\ge b$, and for $0<b<1$
+the probability that $Z_i\le b$, are bounded by
+\[
+ \exp\{-t(b^2-1-2\log b)/2\}\le \exp\{-t(b-1)^2/2\}.
+\]
+Indeed use the moment generating function $(1-2s)^{-t/2}$ at
+$s=(1-b^{-2})/2$ and $\log b\le b-1$. Thus
+$\Pr\{|Z_i-1|>x\}\le 2e^{-tx^2/2}$ for $x>0$, including $x\ge1$
+when the lower event is empty. Integrating the tail above $1$ gives
+\[
+ \E e^{t(Z_i-1)^2/4}\le 1+\int_1^\infty 2y^{-2}\,dy=3.
+\]
+The ratio $D_G/D$ is a weighted average of the $Z_i$ with fixed
+weights $\norm{v_i}/D$. Convexity of $z\mapsto e^{t(z-1)^2/4}$
+transfers the same exponential moment bound to this average.
+Apply Markov's inequality. Dependence among the $Z_i$ is unrestricted.
+\end{proof}
+
+\newpage
+\subsection{Proof of Theorem~\ref{main}}
+Take $n\ge 2$ and set $a=\eps/4$.
+Apply Lemma~\ref{mass} to the edges of a fixed maximizing tour on
+$P$. Its projected length is at least $(1-a)T(P)$ except with
+probability $3e^{-t\eps^2/64}\le\delta/2$. Maximizing after
+projection can only increase this length.
+
+\paragraph{Many labels.}
+If $\sqrt n\,\eps\ge32$, choose a median $c$ of $P$ before drawing
+$G$. Apply Lemma~\ref{mass} to $p_i-c$, with the same failure bound.
+Every projected tour is bounded in length by the sum of the two
+radii at each edge measured from $Gc$. Hence on this event
+\[
+ T(GP)\le 2(1+a)\med(P)
+ \le \sg\,\frac{1+a}{1-a}\,T(P)\le(\sg+\eps)T(P).
+\]
+The size assumption gives $8/\sqrt n\le a$, so the middle inequality
+follows from Theorem~\ref{geometry}. For the last step,
+$2\sg a/(1-a)\le\eps$ since $\sg\le3/2$ and $1-a\ge3/4$.
+
+\paragraph{Few labels.}
+If $\sqrt n\,\eps<32$, the one-vector upper tail in the proof of
+Lemma~\ref{mass} shows that the probability any distance grows by
+more than a factor $5/4$ is at most
+\[
+ n^2 e^{-t/32}\le 2^{20}\eps^{-4} e^{-t/32}\le\delta/2 .
+\]
+For the last step, $20\log 2+4\log(1/\eps)\le24\eps^{-2}$ and
+$t/32\ge32\eps^{-2}\log(6/\delta)\ge24\eps^{-2}+\log(2/\delta)$.
+On the complementary event all tours satisfy this upper bound
+simultaneously, including the projected maximizer.
+Combining either regime with the lower bound proves the theorem.
+\hfill$\square$
+
+\section{Sharpness on the standard basis}
+Gao et al.~\cite[Theorem 3.5]{G} give a standard-basis lower bound.
+We include a fixed-dimension limit argument that avoids any matching
+estimates for random geometric graphs.
+
+\begin{prop}\label{sharp}
+Let $P_n=(e_1,\ldots,e_n)$ in $\R^n$. For fixed $t$, couple $GP_n$
+using the first $n$ vectors in a sequence of independent
+$N(0,I_t/t)$ vectors $g_i$. Then almost surely
+\[
+             \lim_{n\to\infty}\frac{T(GP_n)}{T(P_n)}
+                     =\sg\,\E\norm{g_1}.
+\]
+The right hand side tends to $\sg$ as $t\to\infty$.
+\end{prop}
+
+\newpage
+\begin{proof}
+For $n\ge2$ the denominator is $\sg n$. The star at zero gives
+$T(GP_n)\le2\sum_{i\le n}\norm{g_i}$. By the strong law its
+upper bound divided by $n$ tends to $2\E\norm{g_1}$.
+
+Fix a cube $[-K,K]^t$ and partition it into finitely many congruent
+boxes of diameter at most $\eta$, with an even number of subdivisions
+on each axis. Disregard boundaries, which almost surely contain no
+sample point. The boxes come in opposite pairs $C,-C$ of equal mass.
+For each pair let $k$ be the smaller of its two counts. Select $k$
+points from each side and alternate them in a path when $k>0$.
+For successive points $x,y$,
+\[
+ \norm{x-y}\ \ge\ \norm x+\norm y-\norm{x+y}
+                   \ \ge\ \norm x+\norm y-\eta .
+\]
+The first inequality follows by applying the triangle inequality
+to $2x$ and $2y$ and adding. Each path thus loses at most its
+two endpoint radii and $\eta$ per edge relative to twice the sum
+of its radii. There are only finitely many boxes. By the strong law,
+the number of unselected points inside the cube is $o(n)$ almost
+surely. Their radii are bounded by $K\sqrt t$.
+
+Link the paths and remaining individual points in any cyclic order.
+All added lengths are nonnegative. Dividing by $n$ and taking a
+lower limit gives at least
+$2\E[\norm{g_1}\mathbf1_{\{g_1\in[-K,K]^t\}}]-\eta$.
+Use countably many integer $K$ and $\eta=1/j$, then let
+$j,K\to\infty$. This proves the limit. Finally
+$\E|\norm{g_1}-1|\le\E|\norm{g_1}^2-1|\le\sqrt{2/t}$ by the
+variance of the normalized chi-square law.
+\end{proof}
+
+In particular no fixed factor below $\sg$ can work uniformly in $n$
+with dimension tending to infinity independently of $n$. Arbitrarily
+high confidence forces unbounded dimension even on a single nonzero
+distance, since the Gaussian length ratio has unbounded support at
+each fixed dimension.
+
+\paragraph{Verification and scope.}
+The accompanying Lean proof checks the endpoint choices, recentering,
+induction and deterministic comparison. It takes the median data,
+the matching and path joining property, and the projection events
+as inputs. The geometric justification of these inputs, the probability
+estimates and Proposition~\ref{sharp} are proved here. The exact
+finite computations provide additional tests. AI assisted with the
+proof, writing and verification. This is an independent preprint.
+
+\begin{thebibliography}{9}\small
+\bibitem{G}
+J. Gao, R. Jayaram, B. Kolbe, S. Sapir, C. Schwiegelshohn,
+S. Silwal and E. Waingarten.
+\href{https://proceedings.mlr.press/v267/gao25e.html}{Randomized
+Dimensionality Reduction for Euclidean Maximization and Diversity
+Measures}. ICML 2025, PMLR \textbf{267}, 18363--18385.
+\bibitem{PPV}
+O. Pirahmad, A. Polyanskii and A. Vasilevskii.
+\href{https://doi.org/10.1007/s00454-022-00457-x}{Intersecting Diametral
+Balls Induced by a Geometric Graph}. Discrete Comput.\ Geom.\
+\textbf{71} (2024), 480--497. \href{https://arxiv.org/abs/2108.09795}{arXiv:2108.09795}.
+\end{thebibliography}
+\end{document}

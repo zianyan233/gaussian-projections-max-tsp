@@ -1,0 +1,9 @@
+ℹ [1939/1940] Built TourBound (105s)
+info: TourBound.lean:382:0: 'TourBound.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TourBound.lean:383:0: 'TourBound.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TourBound.lean:384:0: 'TourBound.split_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TourBound.lean:385:0: 'TourBound.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TourBound.lean:386:0: 'TourBound.join_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TourBound.lean:387:0: 'TourBound.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TourBound.lean:388:0: 'TourBound.projection_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1940 jobs).

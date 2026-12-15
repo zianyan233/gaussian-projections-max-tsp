@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this result, formal proof or verification code."
+type: software
+title: "Gaussian projections of maximum Euclidean tours"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+    website: "https://github.com/zianyan233"
+version: "1.0.0"
+license: MIT
+abstract: "For a fixed finite Euclidean input, a Gaussian projection to O(ε⁻² log(2/δ)) dimensions preserves the longest tour value within a factor √2 + ε with probability at least 1 − δ. The proof joins paths by matching endpoints chosen using the geometric median. This answers the conjecture of Gao et al. in ICML 2025, Appendix E."
+keywords:
+  - maximum traveling salesman problem
+  - dimensionality reduction
+  - Gaussian projections
+  - geometric median
+  - Lean 4
+preferred-citation:
+  type: generic
+  title: "Gaussian projections of maximum Euclidean tours"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  version: "1.0.0"
+  notes: "Independent preprint addressing the conjecture of Gao et al., ICML 2025, Appendix E, PMLR 267, pp. 18363–18385."

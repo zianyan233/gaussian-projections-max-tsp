@@ -1,0 +1,15 @@
+.codex-tasks/
+lean/.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+!lean/build.log
+!verification/verify.log
+__pycache__/
+*.pyc

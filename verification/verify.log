@@ -1,0 +1,9 @@
+constants: induction envelope and path counts m=65..100000
+forest: 7984 joins on 2..7 paths, all byes, orientations and perfect matchings
+line: 1281 multisets (2..8 labels), including equal positions
+line: 70 longer tours (63..4097 labels), outliers up to 10^60
+plane: 136 signed endpoint splits with rational support certificates
+basis: 10 complete path replays through n=16384, including odd residual counts
+projection: 2771 all-pairs upper events, 28 cases with disjoint optimal tour sets
+basis projection: n=16384, epsilon=1/4, exact squared ratio 2, pair cap violated
+PASS

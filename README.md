@@ -1,5 +1,7 @@
 # Gaussian projections of maximum Euclidean tours
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25236043.svg)](https://doi.org/10.5281/zenodo.25236043)
+
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof](lean/TourBound.lean) · [Exact checks](verification/verify.py) · [Internal AI review](REVIEW.md)
 
 **Yuanhongde Wang** · [zianyan233](https://github.com/zianyan233) · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · Independent preprint

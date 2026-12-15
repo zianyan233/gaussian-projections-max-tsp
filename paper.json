@@ -21,5 +21,7 @@
   ],
   "verification": "Lean 4.33.1 verifies endpoint balancing, recentering, the joining recurrence and the deterministic factor comparison under explicit median, matching/joining and projection event inputs. Seven axiom reports use only the standard axioms. The paper proves realization of the inputs, Gaussian concentration and sharpness. The exact Python checker verifies 7,984 path joins and additional integer/rational geometric cases.",
   "aiDisclosure": "AI tools assisted research, writing, verification and internal review. The work is not externally peer reviewed.",
-  "github": "https://github.com/zianyan233/gaussian-projections-max-tsp"
+  "github": "https://github.com/zianyan233/gaussian-projections-max-tsp",
+  "doi": "10.5281/zenodo.25236043",
+  "zenodoDoi": "10.5281/zenodo.25236043"
 }
